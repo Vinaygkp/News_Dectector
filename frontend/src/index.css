@@ -17,8 +17,8 @@ html {
 body {
   margin: 0;
   font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  background: #000000;
-  color: #ffffff;
+  background: #ffffff;
+  color: #0f172a;
   overflow-x: hidden;
   max-width: 100%;
   width: 100%;

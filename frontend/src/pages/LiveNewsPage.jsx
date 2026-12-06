@@ -128,7 +128,7 @@ export default function LiveNewsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050811] text-gray-100 pt-24 sm:pt-28 md:pt-36 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#050811] text-slate-900 dark:text-gray-100 pt-24 sm:pt-28 md:pt-36 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden transition-colors duration-300">
       
       {/* Background Neon Ambient Glows */}
       <div className="absolute top-20 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -138,41 +138,41 @@ export default function LiveNewsPage() {
       <div className="max-w-7xl mx-auto space-y-8 relative z-10">
 
         {/* Header Title Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 pb-6 border-b border-white/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 pb-6 border-b border-gray-200 dark:border-white/10">
           <div>
             <div className="flex items-center gap-3 mb-2">
-              <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/20 text-red-400 border border-red-500/40 text-xs font-black tracking-widest uppercase animate-pulse">
+              <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/15 dark:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/40 text-xs font-black tracking-widest uppercase animate-pulse">
                 <Radio className="w-3.5 h-3.5" />
                 LIVE FEED
               </span>
               {isCached && (
-                <span className="px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-bold">
+                <span className="px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-bold">
                   Cached Feed
                 </span>
               )}
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
-              LIVE <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-500">NEWS</span>
+            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
+              LIVE <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-600 via-purple-600 to-pink-600 dark:from-cyan-400 dark:via-purple-400 dark:to-pink-500">NEWS</span>
             </h1>
-            <p className="text-gray-400 text-xs sm:text-base mt-1.5">
+            <p className="text-gray-600 dark:text-gray-400 text-xs sm:text-base mt-1.5">
               Stay updated with the latest headlines from around the world.
             </p>
           </div>
 
           {/* Refresh and Timestamp Controls */}
-          <div className="flex flex-wrap items-center justify-between sm:justify-start gap-3 sm:gap-4 bg-white/5 border border-white/10 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl backdrop-blur-md">
-            <div className="flex items-center gap-2 text-xs text-gray-400">
-              <Clock className="w-3.5 h-3.5 text-cyan-400" />
+          <div className="flex flex-wrap items-center justify-between sm:justify-start gap-3 sm:gap-4 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl backdrop-blur-md shadow-sm dark:shadow-none">
+            <div className="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400">
+              <Clock className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
               <span>
-                Updated: <span className="text-white font-mono font-bold">{formatTime(lastUpdated)}</span>
+                Updated: <span className="text-slate-900 dark:text-white font-mono font-bold">{formatTime(lastUpdated)}</span>
               </span>
             </div>
 
             <button
               onClick={() => loadLiveNews(true)}
               disabled={refreshing || loading}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/40 text-xs font-bold transition-all cursor-pointer disabled:opacity-50 hover:scale-105 active:scale-95 ml-auto sm:ml-0"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-cyan-500/15 dark:bg-cyan-500/20 hover:bg-cyan-500/25 dark:hover:bg-cyan-500/30 text-cyan-700 dark:text-cyan-300 border border-cyan-500/40 dark:border-cyan-400/40 text-xs font-bold transition-all cursor-pointer disabled:opacity-50 hover:scale-105 active:scale-95 ml-auto sm:ml-0"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
               <span>{refreshing ? 'Updating...' : 'Refresh'}</span>
@@ -192,12 +192,12 @@ export default function LiveNewsPage() {
                 placeholder="Search live news stories, topics, or keywords..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 bg-white/5 border border-white/10 rounded-2xl text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all text-sm backdrop-blur-md"
+                className="w-full pl-12 pr-4 py-3 bg-white dark:bg-white/5 border border-gray-300 dark:border-white/10 rounded-2xl text-slate-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 focus:ring-1 focus:ring-cyan-500 dark:focus:ring-cyan-400 transition-all text-sm backdrop-blur-md shadow-sm dark:shadow-none"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-gray-400 hover:text-white bg-white/10 px-2 py-0.5 rounded-md"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-gray-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white bg-gray-100 dark:bg-white/10 px-2 py-0.5 rounded-md"
                 >
                   Clear
                 </button>
@@ -219,7 +219,7 @@ export default function LiveNewsPage() {
                   className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold tracking-wider uppercase transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 flex-shrink-0 ${
                     isActive
                       ? 'bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 text-white shadow-[0_0_16px_rgba(6,182,212,0.4)] scale-105'
-                      : 'bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-white/10'
+                      : 'bg-white dark:bg-white/5 text-gray-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 border border-gray-200 dark:border-white/10'
                   }`}
                 >
                   <span>{cat.label}</span>
@@ -266,11 +266,11 @@ export default function LiveNewsPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: idx * 0.04 }}
-                  className="group bg-[#0e1322]/80 hover:bg-[#12182b] border border-white/10 hover:border-cyan-500/40 rounded-3xl p-5 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_0_25px_rgba(6,182,212,0.15)] relative overflow-hidden backdrop-blur-xl"
+                  className="group bg-white dark:bg-[#0e1322]/80 hover:bg-gray-50 dark:hover:bg-[#12182b] border border-gray-200 dark:border-white/10 hover:border-cyan-500/40 rounded-3xl p-5 flex flex-col justify-between transition-all duration-300 shadow-sm hover:shadow-md dark:hover:shadow-[0_0_25px_rgba(6,182,212,0.15)] relative overflow-hidden backdrop-blur-xl"
                 >
                   {/* Article Top Media */}
                   <div className="space-y-4">
-                    <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-white/5 border border-white/10">
+                    <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10">
                       {art.image_url ? (
                         <img
                           src={art.image_url}
@@ -296,29 +296,29 @@ export default function LiveNewsPage() {
                     </div>
 
                     {/* Metadata Row */}
-                    <div className="flex items-center justify-between text-xs text-gray-400">
-                      <span className="font-bold text-gray-300 truncate max-w-[160px]">
+                    <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
+                      <span className="font-bold text-slate-700 dark:text-gray-300 truncate max-w-[160px]">
                         {art.source_name || 'News Wire'}
                       </span>
-                      <span className="text-[11px] text-cyan-400/90 font-medium flex items-center gap-1 bg-cyan-950/40 px-2 py-0.5 rounded-md border border-cyan-500/20">
-                        <Clock className="w-3 h-3 text-cyan-400" />
+                      <span className="text-[11px] text-cyan-700 dark:text-cyan-400/90 font-medium flex items-center gap-1 bg-cyan-500/10 dark:bg-cyan-950/40 px-2 py-0.5 rounded-md border border-cyan-500/20">
+                        <Clock className="w-3 h-3 text-cyan-600 dark:text-cyan-400" />
                         {formatDynamicTime(art.published_at, idx * 5)}
                       </span>
                     </div>
 
                     {/* Headline */}
-                    <h2 className="text-base sm:text-lg font-black text-white leading-snug group-hover:text-cyan-300 transition-colors line-clamp-2">
+                    <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-snug group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors line-clamp-2">
                       {art.title}
                     </h2>
 
                     {/* Excerpt / Description */}
-                    <p className="text-gray-400 text-xs sm:text-sm line-clamp-3 leading-relaxed">
+                    <p className="text-gray-600 dark:text-gray-400 text-xs sm:text-sm line-clamp-3 leading-relaxed">
                       {art.description || art.content || 'Click below to read full coverage or run an NLP fake news authenticity analysis.'}
                     </p>
                   </div>
 
                   {/* Actions Footer */}
-                  <div className="pt-5 mt-5 border-t border-white/10 flex items-center justify-between gap-3">
+                  <div className="pt-5 mt-5 border-t border-gray-200 dark:border-white/10 flex items-center justify-between gap-3">
                     
                     {/* External Link */}
                     {art.url ? (
@@ -326,7 +326,7 @@ export default function LiveNewsPage() {
                         href={art.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs font-bold text-gray-400 hover:text-white flex items-center gap-1.5 transition-colors"
+                        className="text-xs font-bold text-gray-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5 transition-colors"
                       >
                         <span>Read Article</span>
                         <ExternalLink className="w-3.5 h-3.5" />

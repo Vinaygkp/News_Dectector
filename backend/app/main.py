@@ -48,24 +48,46 @@ app = FastAPI(
     redirect_slashes=False  # Avoids 307 Temporary Redirect issues on trailing slashes
 )
 
-# CORS configuration - dynamically read from FRONTEND_URL environment variable
-origins = [origin.strip() for origin in settings.FRONTEND_URL.split(",") if origin.strip()] if settings.FRONTEND_URL else ["*"]
+# CORS configuration - allow production Vercel frontend, localhost dev origins, and any FRONTEND_URL entries
+DEFAULT_ALLOWED_ORIGINS = [
+    "https://news-detector.vercel.app",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+
+env_origins = [
+    origin.strip().rstrip("/")
+    for origin in settings.FRONTEND_URL.split(",")
+    if origin.strip() and origin.strip() != "*"
+] if settings.FRONTEND_URL else []
+
+origins = list(dict.fromkeys(DEFAULT_ALLOWED_ORIGINS + env_origins))
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["*"],
+    expose_headers=["*"],
 )
 
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
-    logger.error(f"Unhandled exception on {request.url}: {exc}", exc_info=True)
+    logger.error(f"Unhandled exception on {request.method} {request.url}: {exc}", exc_info=True)
+    headers = {}
+    origin = request.headers.get("origin")
+    if origin and (origin in origins or origin.endswith(".vercel.app")):
+        headers["Access-Control-Allow-Origin"] = origin
+        headers["Access-Control-Allow-Credentials"] = "true"
     return JSONResponse(
         status_code=500,
-        content={"detail": "An internal server error occurred. Please try again."}
+        content={"detail": "An internal server error occurred. Please try again."},
+        headers=headers,
     )
 
 

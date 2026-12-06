@@ -51,6 +51,10 @@ export default function AnalyzerPage() {
       setValidationError('Please enter at least a news headline or article text to analyze.');
       return;
     }
+    if ((headline.trim() + content.trim()).length > 50000) {
+      setValidationError('Combined headline and article text must not exceed 50,000 characters.');
+      return;
+    }
     setValidationError('');
 
     const inputData = {

@@ -39,10 +39,22 @@ def get_database_url() -> str:
 
 database_url = get_database_url()
 
-engine = create_engine(
-    database_url,
-    pool_pre_ping=True,
-    connect_args={"connect_timeout": 5},
-)
+if not database_url:
+    database_url = "sqlite:///./truthlens_fallback.db"
+    engine = create_engine(
+        database_url,
+        connect_args={"check_same_thread": False},
+    )
+elif database_url.startswith("sqlite"):
+    engine = create_engine(
+        database_url,
+        connect_args={"check_same_thread": False},
+    )
+else:
+    engine = create_engine(
+        database_url,
+        pool_pre_ping=True,
+        connect_args={"connect_timeout": 5},
+    )
 
 Base = declarative_base()

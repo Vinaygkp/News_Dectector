@@ -14,15 +14,17 @@ def get_db():
             pass
 
 def get_optional_db():
+    db = None
     try:
         db = SessionLocal()
-        try:
-            yield db
-        finally:
+    except Exception:
+        db = None
+    try:
+        yield db
+    finally:
+        if db is not None:
             try:
                 db.close()
             except Exception:
                 pass
-    except Exception:
-        yield None
 

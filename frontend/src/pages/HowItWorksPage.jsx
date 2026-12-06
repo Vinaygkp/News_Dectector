@@ -3,12 +3,12 @@ import { Database, BrainCircuit, Activity, AlertTriangle, ArrowRight, ArrowDown,
 
 export default function HowItWorksPage() {
   return (
-    <div className="bg-[#000000] text-white pt-24 sm:pt-28 md:pt-36 pb-16 sm:pb-20 min-h-screen">
+    <div className="bg-slate-50 dark:bg-[#000000] text-slate-900 dark:text-white pt-24 sm:pt-28 md:pt-36 pb-16 sm:pb-20 min-h-screen transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="mb-8 sm:mb-12 text-center md:text-left">
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
             How TruthLens Works
           </h1>
           <p className="text-xs sm:text-base text-gray-400 mt-2">
@@ -25,65 +25,65 @@ export default function HowItWorksPage() {
             </h2>
           </div>
 
-          <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[#05070f] border border-white/10 shadow-[0_0_30px_rgba(0,0,0,0.9)]">
+          <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#05070f] border border-gray-200 dark:border-white/10 shadow-[0_0_30px_rgba(0,0,0,0.9)]">
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
               
               {/* Step 1 */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-black/80 border border-cyan-500/30 text-center flex flex-col justify-between space-y-2">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-gray-50 dark:bg-black/80 border border-cyan-500/30 text-center flex flex-col justify-between space-y-2">
                 <span className="text-[10px] font-mono font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded-full w-fit mx-auto">01</span>
                 <div>
                   <Database className="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400 mx-auto mb-1.5" />
-                  <div className="text-xs font-bold text-white">Dataset</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Dataset</div>
                   <div className="text-[10px] text-gray-400 mt-0.5">(Fake + True CSV)</div>
                 </div>
               </div>
 
               {/* Step 2 */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-black/80 border border-teal-500/30 text-center flex flex-col justify-between space-y-2">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-gray-50 dark:bg-black/80 border border-teal-500/30 text-center flex flex-col justify-between space-y-2">
                 <span className="text-[10px] font-mono font-bold text-teal-400 bg-teal-500/10 px-2 py-0.5 rounded-full w-fit mx-auto">02</span>
                 <div>
                   <Database className="w-5 h-5 sm:w-6 sm:h-6 text-teal-400 mx-auto mb-1.5" />
-                  <div className="text-xs font-bold text-white">PostgreSQL</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">PostgreSQL</div>
                   <div className="text-[10px] text-gray-400 mt-0.5">(Database Table)</div>
                 </div>
               </div>
 
               {/* Step 3 */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-black/80 border border-purple-500/30 text-center flex flex-col justify-between space-y-2">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-gray-50 dark:bg-black/80 border border-purple-500/30 text-center flex flex-col justify-between space-y-2">
                 <span className="text-[10px] font-mono font-bold text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded-full w-fit mx-auto">03</span>
                 <div>
                   <BrainCircuit className="w-5 h-5 sm:w-6 sm:h-6 text-purple-400 mx-auto mb-1.5" />
-                  <div className="text-xs font-bold text-white">Preprocessing</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Preprocessing</div>
                   <div className="text-[10px] text-gray-400 mt-0.5">(Text Cleaning)</div>
                 </div>
               </div>
 
               {/* Step 4 */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-black/80 border border-pink-500/30 text-center flex flex-col justify-between space-y-2">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-gray-50 dark:bg-black/80 border border-pink-500/30 text-center flex flex-col justify-between space-y-2">
                 <span className="text-[10px] font-mono font-bold text-pink-400 bg-pink-500/10 px-2 py-0.5 rounded-full w-fit mx-auto">04</span>
                 <div>
                   <FileText className="w-5 h-5 sm:w-6 sm:h-6 text-pink-400 mx-auto mb-1.5" />
-                  <div className="text-xs font-bold text-white">TF-IDF</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">TF-IDF</div>
                   <div className="text-[10px] text-gray-400 mt-0.5">(Vectorization)</div>
                 </div>
               </div>
 
               {/* Step 5 */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-black/80 border border-amber-500/30 text-center flex flex-col justify-between space-y-2">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-gray-50 dark:bg-black/80 border border-amber-500/30 text-center flex flex-col justify-between space-y-2">
                 <span className="text-[10px] font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full w-fit mx-auto">05</span>
                 <div>
                   <Cpu className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 mx-auto mb-1.5" />
-                  <div className="text-xs font-bold text-white">ML Training</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">ML Training</div>
                   <div className="text-[10px] text-gray-400 mt-0.5">(4 Classifiers)</div>
                 </div>
               </div>
 
               {/* Step 6 */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-black/80 border border-emerald-500/40 text-center shadow-[0_0_15px_rgba(16,185,129,0.25)] flex flex-col justify-between space-y-2">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-gray-50 dark:bg-black/80 border border-emerald-500/40 text-center shadow-[0_0_15px_rgba(16,185,129,0.25)] flex flex-col justify-between space-y-2">
                 <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full w-fit mx-auto">06</span>
                 <div>
                   <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-400 mx-auto mb-1.5" />
-                  <div className="text-xs font-bold text-white">Saved Model</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Saved Model</div>
                   <div className="text-[10px] text-emerald-400 mt-0.5">& Vectorizer.pkl</div>
                 </div>
               </div>
@@ -101,50 +101,50 @@ export default function HowItWorksPage() {
             </h2>
           </div>
 
-          <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[#05070f] border border-white/10 shadow-[0_0_30px_rgba(0,0,0,0.9)]">
+          <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#05070f] border border-gray-200 dark:border-white/10 shadow-[0_0_30px_rgba(0,0,0,0.9)]">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
               
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-black/80 border border-cyan-500/30 text-center flex flex-col justify-between space-y-2">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-gray-50 dark:bg-black/80 border border-cyan-500/30 text-center flex flex-col justify-between space-y-2">
                 <span className="text-[10px] font-mono font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded-full w-fit mx-auto">01</span>
                 <div>
                   <FileText className="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400 mx-auto mb-1.5" />
-                  <div className="text-xs font-bold text-white">User Input</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">User Input</div>
                   <div className="text-[10px] text-gray-400 mt-0.5">(Headline + Text)</div>
                 </div>
               </div>
 
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-black/80 border border-purple-500/30 text-center flex flex-col justify-between space-y-2">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-gray-50 dark:bg-black/80 border border-purple-500/30 text-center flex flex-col justify-between space-y-2">
                 <span className="text-[10px] font-mono font-bold text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded-full w-fit mx-auto">02</span>
                 <div>
                   <Server className="w-5 h-5 sm:w-6 sm:h-6 text-purple-400 mx-auto mb-1.5" />
-                  <div className="text-xs font-bold text-white">FastAPI</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">FastAPI</div>
                   <div className="text-[10px] text-gray-400 mt-0.5">(NLP Service)</div>
                 </div>
               </div>
 
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-black/80 border border-pink-500/30 text-center flex flex-col justify-between space-y-2">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-gray-50 dark:bg-black/80 border border-pink-500/30 text-center flex flex-col justify-between space-y-2">
                 <span className="text-[10px] font-mono font-bold text-pink-400 bg-pink-500/10 px-2 py-0.5 rounded-full w-fit mx-auto">03</span>
                 <div>
                   <Activity className="w-5 h-5 sm:w-6 sm:h-6 text-pink-400 mx-auto mb-1.5" />
-                  <div className="text-xs font-bold text-white">Prediction</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Prediction</div>
                   <div className="text-[10px] text-pink-300 mt-0.5">(REAL / FAKE)</div>
                 </div>
               </div>
 
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-black/80 border border-teal-500/30 text-center flex flex-col justify-between space-y-2">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-gray-50 dark:bg-black/80 border border-teal-500/30 text-center flex flex-col justify-between space-y-2">
                 <span className="text-[10px] font-mono font-bold text-teal-400 bg-teal-500/10 px-2 py-0.5 rounded-full w-fit mx-auto">04</span>
                 <div>
                   <Database className="w-5 h-5 sm:w-6 sm:h-6 text-teal-400 mx-auto mb-1.5" />
-                  <div className="text-xs font-bold text-white">PostgreSQL</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">PostgreSQL</div>
                   <div className="text-[10px] text-gray-400 mt-0.5">(Predictions Log)</div>
                 </div>
               </div>
 
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-black/80 border border-emerald-500/40 text-center shadow-[0_0_15px_rgba(16,185,129,0.25)] flex flex-col justify-between space-y-2 sm:col-span-2 lg:col-span-1">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-gray-50 dark:bg-black/80 border border-emerald-500/40 text-center shadow-[0_0_15px_rgba(16,185,129,0.25)] flex flex-col justify-between space-y-2 sm:col-span-2 lg:col-span-1">
                 <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full w-fit mx-auto">05</span>
                 <div>
                   <Activity className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-400 mx-auto mb-1.5" />
-                  <div className="text-xs font-bold text-white">Dashboard</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Dashboard</div>
                   <div className="text-[10px] text-emerald-400 mt-0.5">(Real-time Charts)</div>
                 </div>
               </div>
@@ -165,7 +165,7 @@ export default function HowItWorksPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             
             {/* Table 1 */}
-            <div className="p-5 rounded-2xl bg-[#05070f] border border-blue-500/30 space-y-2">
+            <div className="p-5 rounded-2xl bg-white dark:bg-[#05070f] border border-blue-500/30 space-y-2">
               <div className="text-xs font-extrabold text-blue-400 uppercase tracking-wider flex items-center gap-2">
                 <Database className="w-3.5 h-3.5" /> news_dataset
               </div>
@@ -175,7 +175,7 @@ export default function HowItWorksPage() {
             </div>
 
             {/* Table 2 */}
-            <div className="p-5 rounded-2xl bg-[#05070f] border border-cyan-500/30 space-y-2">
+            <div className="p-5 rounded-2xl bg-white dark:bg-[#05070f] border border-cyan-500/30 space-y-2">
               <div className="text-xs font-extrabold text-cyan-400 uppercase tracking-wider flex items-center gap-2">
                 <Database className="w-3.5 h-3.5" /> predictions
               </div>
@@ -185,7 +185,7 @@ export default function HowItWorksPage() {
             </div>
 
             {/* Table 3 */}
-            <div className="p-5 rounded-2xl bg-[#05070f] border border-purple-500/30 space-y-2">
+            <div className="p-5 rounded-2xl bg-white dark:bg-[#05070f] border border-purple-500/30 space-y-2">
               <div className="text-xs font-extrabold text-purple-400 uppercase tracking-wider flex items-center gap-2">
                 <Database className="w-3.5 h-3.5" /> model_metrics
               </div>
@@ -195,7 +195,7 @@ export default function HowItWorksPage() {
             </div>
 
             {/* Table 4 */}
-            <div className="p-5 rounded-2xl bg-[#05070f] border border-pink-500/30 space-y-2">
+            <div className="p-5 rounded-2xl bg-white dark:bg-[#05070f] border border-pink-500/30 space-y-2">
               <div className="text-xs font-extrabold text-pink-400 uppercase tracking-wider flex items-center gap-2">
                 <Database className="w-3.5 h-3.5" /> model_versions
               </div>
@@ -216,7 +216,7 @@ export default function HowItWorksPage() {
             </h2>
           </div>
 
-          <div className="p-6 rounded-3xl bg-[#05070f] border border-white/10 shadow-[0_0_25px_rgba(0,0,0,0.9)] overflow-hidden">
+          <div className="p-6 rounded-3xl bg-white dark:bg-[#05070f] border border-gray-200 dark:border-white/10 shadow-[0_0_25px_rgba(0,0,0,0.9)] overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               
               <div className="space-y-3">
@@ -292,7 +292,7 @@ export default function HowItWorksPage() {
         </section>
 
         {/* Shared Code Snippet */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-[#05070f] border border-white/10 shadow-[0_0_20px_rgba(0,0,0,0.8)]">
+        <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#05070f] border border-gray-200 dark:border-white/10 shadow-[0_0_20px_rgba(0,0,0,0.8)]">
           <div className="flex items-center gap-2 mb-3">
             <Code className="w-4 h-4 text-cyan-400" />
             <h3 className="text-xs font-bold text-gray-300 uppercase tracking-wider">

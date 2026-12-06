@@ -19,7 +19,7 @@ const topicImages = {
   ],
   sports: [
     'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&auto=format&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1517649763962-0c623266ddc0?w=800&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=800&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&auto=format&fit=crop&q=80',
     'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800&auto=format&fit=crop&q=80',
@@ -113,7 +113,7 @@ const baseNewsCorpus = [
 The decisive goal arrived in the 94th minute of stoppage time following a masterfully executed curling free-kick that sailed into the top right corner, leaving the goalkeeper outstretched. Both teams displayed remarkable tactical discipline and athletic endurance throughout ninety grueling minutes of intense end-to-end competition.
 
 "This championship final will be celebrated for generations as a masterclass in tactical resolve and relentless passion," remarked head referee Sunil Mehta during post-match interviews. "Both squads fought with honor and pure sporting spirit until the final whistle."`,
-    image: 'https://images.unsplash.com/photo-1517649763962-0c623266ddc0?w=800&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&auto=format&fit=crop&q=80',
     author: 'Marcus Vance',
     date: 'Today',
     views: 3420,

@@ -1,4 +1,15 @@
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+const PRODUCTION_API_BASE_URL = 'https://news-detector.onrender.com/api';
+
+function resolveBaseUrl() {
+  const raw = (import.meta.env.VITE_API_BASE_URL || '').trim();
+  if (!raw) {
+    return import.meta.env.PROD ? PRODUCTION_API_BASE_URL : '/api';
+  }
+  const normalized = raw.replace(/\/+$/, '');
+  return normalized.endsWith('/api') ? normalized : `${normalized}/api`;
+}
+
+const BASE_URL = resolveBaseUrl();
 
 export const API_ENDPOINTS = {
   health: `${BASE_URL}/health`,

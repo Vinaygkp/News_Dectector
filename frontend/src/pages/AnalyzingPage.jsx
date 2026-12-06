@@ -110,7 +110,7 @@ export default function AnalyzingPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#000000] text-white flex flex-col items-center justify-center p-6 relative overflow-hidden select-none">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#000000] text-slate-900 dark:text-white flex flex-col items-center justify-center p-6 relative overflow-hidden select-none transition-colors duration-300">
       
       {/* Dynamic Ambient Background Glows */}
       <div className="absolute inset-0 pointer-events-none">
@@ -140,26 +140,26 @@ export default function AnalyzingPage() {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/40 text-cyan-300 text-xs font-bold uppercase tracking-widest shadow-[0_0_15px_rgba(6,182,212,0.3)]"
+            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 dark:bg-cyan-950/60 border border-cyan-500/40 text-cyan-700 dark:text-cyan-300 text-xs font-bold uppercase tracking-widest shadow-[0_0_15px_rgba(6,182,212,0.2)]"
           >
-            <Sparkles className="w-3.5 h-3.5 text-pink-400" />
+            <Sparkles className="w-3.5 h-3.5 text-pink-500 dark:text-pink-400" />
             <span>VERIFYING STORY</span>
           </motion.div>
 
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight">
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-pink-400 to-amber-300 drop-shadow-[0_0_30px_rgba(6,182,212,0.5)]">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-600 via-purple-600 to-pink-600 dark:from-cyan-300 dark:via-pink-400 dark:to-amber-300 drop-shadow-[0_0_30px_rgba(6,182,212,0.3)]">
               Verifying News...
             </span>
           </h1>
-          <p className="text-gray-400 text-xs sm:text-sm">
+          <p className="text-gray-600 dark:text-gray-400 text-xs sm:text-sm">
             Scanning text structure, vocabulary, and credibility patterns against verified records.
           </p>
         </div>
 
         {/* Error State if any */}
         {errorMessage ? (
-          <div className="p-5 sm:p-6 rounded-2xl bg-red-950/40 border border-red-500/40 space-y-4">
-            <div className="flex items-center justify-center gap-2 text-rose-400 font-bold text-sm">
+          <div className="p-5 sm:p-6 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-500/40 space-y-4">
+            <div className="flex items-center justify-center gap-2 text-rose-600 dark:text-rose-400 font-bold text-sm">
               <AlertCircle className="w-5 h-5 flex-shrink-0" />
               <span>{errorMessage}</span>
             </div>
@@ -169,14 +169,14 @@ export default function AnalyzingPage() {
                   setIsRetrying(true);
                   runAnalysis();
                 }}
-                className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
+                className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white dark:text-black font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Try Again</span>
               </button>
               <button
                 onClick={() => navigate('/analyzer')}
-                className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-black/60 border border-white/20 text-gray-300 hover:text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
+                className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-white dark:bg-black/60 border border-gray-300 dark:border-white/20 text-gray-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Back to News Input</span>
@@ -198,24 +198,24 @@ export default function AnalyzingPage() {
                   transition={{ delay: idx * 0.06 }}
                   className={`p-3.5 rounded-xl border transition-all duration-300 flex items-center justify-between ${
                     isCurrent
-                      ? 'bg-black/90 border-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.35)] scale-[1.02]'
+                      ? 'bg-white dark:bg-black/90 border-cyan-500 dark:border-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.25)] scale-[1.02]'
                       : isDone
-                      ? 'bg-black/50 border-white/10 opacity-70'
-                      : 'bg-black/30 border-white/5 opacity-30'
+                      ? 'bg-white/80 dark:bg-black/50 border-gray-200 dark:border-white/10 opacity-80 dark:opacity-70'
+                      : 'bg-white/50 dark:bg-black/30 border-gray-200/70 dark:border-white/5 opacity-50 dark:opacity-30'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <span className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black font-mono border ${
                       isCurrent
-                        ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400'
+                        ? 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500 dark:border-cyan-400'
                         : isDone
-                        ? 'bg-emerald-500/20 text-emerald-400 border-emerald-400/40'
-                        : 'bg-white/5 text-gray-500 border-white/10'
+                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/40'
+                        : 'bg-gray-100 dark:bg-white/5 text-gray-500 border-gray-300 dark:border-white/10'
                     }`}>
                       {isDone ? '✓' : s.num}
                     </span>
                     <div>
-                      <div className={`text-xs font-bold ${isCurrent ? s.color : 'text-gray-300'}`}>
+                      <div className={`text-xs font-bold ${isCurrent ? s.color : 'text-slate-800 dark:text-gray-300'}`}>
                         {s.title}
                       </div>
                       <div className="text-[10px] text-gray-500">

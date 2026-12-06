@@ -3,7 +3,10 @@ import axios from 'axios';
 import { API_ENDPOINTS } from '../config/api';
 
 const apiClient = axios.create({
-  timeout: 10000,
+  timeout: 60000,
+  headers: {
+    'Content-Type': 'application/json',
+  },
 });
 
 export const useApi = () => {
@@ -17,7 +20,17 @@ export const useApi = () => {
       const response = await requestFn();
       return { data: response.data, error: null, loading: false };
     } catch (err) {
-      const errMsg = err.response?.data?.detail || err.message || 'An unexpected error occurred';
+      const detail = err.response?.data?.detail;
+      let errMsg = 'An unexpected error occurred';
+      if (Array.isArray(detail) && detail.length > 0) {
+        errMsg = detail.map((d) => d.msg || String(d)).join(', ');
+      } else if (typeof detail === 'string' && detail) {
+        errMsg = detail;
+      } else if (err.code === 'ECONNABORTED') {
+        errMsg = 'Request timed out. The server may be waking up—please try again.';
+      } else if (err.message) {
+        errMsg = err.message;
+      }
       setError(errMsg);
       return { data: null, error: errMsg, loading: false };
     } finally {

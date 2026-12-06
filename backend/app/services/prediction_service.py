@@ -5,7 +5,10 @@ import re
 import math
 from fastapi import HTTPException
 from app.core.config import settings
+from app.core.logging import get_logger
 from app.services.nlp_service import preprocess_text, combine_text
+
+logger = get_logger("truthlens.services.prediction")
 
 
 def resolve_backend_path(path_str: str) -> str:
@@ -41,6 +44,7 @@ class PredictionService:
             all_models_p = os.path.join(artifacts_dir, "all_models.pkl")
 
             if not os.path.exists(model_p) or not os.path.exists(vec_p):
+                logger.error(f"ML artifacts missing. model_p={model_p} (exists={os.path.exists(model_p)}), vec_p={vec_p} (exists={os.path.exists(vec_p)})")
                 raise HTTPException(
                     status_code=503,
                     detail="ML Model artifacts not found. Please train models first."
@@ -53,11 +57,14 @@ class PredictionService:
                 if os.path.exists(all_models_p):
                     try:
                         self.all_models = joblib.load(all_models_p)
-                    except Exception:
+                    except Exception as am_err:
+                        logger.warning(f"Could not load all_models.pkl ({am_err}); falling back to primary model.")
                         self.all_models = {self.model_name: self.model}
                 else:
                     self.all_models = {self.model_name: self.model}
+                logger.info(f"Loaded ML artifacts from {artifacts_dir} (models: {list(self.all_models.keys())})")
             except Exception as e:
+                logger.error(f"Error loading trained ML model from {model_p}: {e}", exc_info=True)
                 raise HTTPException(
                     status_code=503,
                     detail=f"Error loading trained ML model: {str(e)}"
@@ -130,14 +137,15 @@ class PredictionService:
                     m_fake = 100.0 if m_pred == 'FAKE' else 0.0
                     m_conf = 85.0
 
-                multi_model_analysis.push if False else multi_model_analysis.append({
+                multi_model_analysis.append({
                     "name": name,
                     "prediction": m_pred,
                     "confidence": m_conf,
                     "real_prob": m_real,
                     "fake_prob": m_fake
                 })
-            except Exception:
+            except Exception as model_err:
+                logger.warning(f"Skipping model '{name}' in multi-model consensus: {model_err}")
                 continue
 
         if not multi_model_analysis:
@@ -150,25 +158,33 @@ class PredictionService:
             }]
 
         # 4. Extract Top Informative Keywords from THIS article
-        feature_names = self.vectorizer.get_feature_names_out()
-        nz_indices = vectorized.nonzero()[1]
-        weights = vectorized.data
-        coefs = self.model.coef_[0] if hasattr(self.model, 'coef_') else None
+        top_keywords = []
+        try:
+            feature_names = self.vectorizer.get_feature_names_out()
+            nz_indices = vectorized.nonzero()[1]
+            weights = vectorized.data
+            raw_coef = getattr(self.model, 'coef_', None)
+            if raw_coef is not None:
+                coefs = raw_coef[0] if getattr(raw_coef, 'ndim', 1) > 1 else raw_coef
+            else:
+                coefs = None
 
-        extracted_keywords = []
-        for idx, weight in zip(nz_indices, weights):
-            feat = feature_names[idx]
-            coef = float(coefs[idx]) if coefs is not None else 0.0
-            tendency = 'Fake-Leaning' if coef > 0 else 'Real-Leaning'
-            extracted_keywords.append({
-                'word': feat,
-                'weight': round(float(weight) * 100, 1),
-                'impact': round(float(coef), 3),
-                'tendency': tendency
-            })
+            extracted_keywords = []
+            for idx, weight in zip(nz_indices, weights):
+                feat = feature_names[idx]
+                coef = float(coefs[idx]) if coefs is not None and idx < len(coefs) else 0.0
+                tendency = 'Fake-Leaning' if coef > 0 else 'Real-Leaning'
+                extracted_keywords.append({
+                    'word': feat,
+                    'weight': round(float(weight) * 100, 1),
+                    'impact': round(float(coef), 3),
+                    'tendency': tendency
+                })
 
-        extracted_keywords.sort(key=lambda x: x['weight'], reverse=True)
-        top_keywords = extracted_keywords[:8]
+            extracted_keywords.sort(key=lambda x: x['weight'], reverse=True)
+            top_keywords = extracted_keywords[:8]
+        except Exception as kw_err:
+            logger.warning(f"Keyword extraction skipped due to error: {kw_err}")
 
         # 5. Dynamic Credibility & Style Fingerprint for THIS article
         words_list = combined_raw.split()

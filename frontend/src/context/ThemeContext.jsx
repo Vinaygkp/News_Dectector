@@ -1,8 +1,8 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 
 const ThemeContext = createContext({
-  theme: 'dark',
-  isDark: true,
+  theme: 'light',
+  isDark: false,
   toggleTheme: () => {},
   setTheme: () => {}
 });
@@ -13,9 +13,7 @@ export function ThemeProvider({ children }) {
       const saved = localStorage.getItem('truthlens-theme');
       if (saved === 'light' || saved === 'dark') return saved;
     } catch (e) {}
-    // Randomly select day ('light') or night ('dark') theme on initial load
-    const randomTheme = Math.random() < 0.5 ? 'light' : 'dark';
-    return randomTheme;
+    return 'light';
   });
 
   useEffect(() => {

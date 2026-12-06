@@ -12,20 +12,22 @@ export default function StatusCard({ title, status, subtitle }) {
 
   const getStatusText = () => {
     switch (status) {
-      case 'online': return 'text-green-400';
-      case 'offline': return 'text-red-400';
-      case 'loading': return 'text-yellow-400';
-      default: return 'text-gray-400';
+      case 'online':
+      case 'operational': return 'text-emerald-600 dark:text-green-400';
+      case 'degraded': return 'text-amber-600 dark:text-amber-400';
+      case 'offline': return 'text-rose-600 dark:text-red-400';
+      case 'loading': return 'text-yellow-600 dark:text-yellow-400';
+      default: return 'text-gray-500 dark:text-gray-400';
     }
   };
 
   return (
     <motion.div 
       whileHover={{ scale: 1.02 }}
-      className="glass p-4 rounded-xl border border-gray-800 hover:border-electric-blue/30 transition-all flex items-center justify-between"
+      className="bg-white dark:bg-[#0a0e1a]/80 p-4 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-cyan-500/40 dark:hover:border-electric-blue/30 transition-all flex items-center justify-between shadow-sm dark:shadow-none"
     >
       <div>
-        <h3 className="text-gray-300 font-medium text-sm">{title}</h3>
+        <h3 className="text-slate-800 dark:text-gray-300 font-medium text-sm">{title}</h3>
         {subtitle && <p className="text-gray-500 text-xs mt-1">{subtitle}</p>}
       </div>
       <div className="flex items-center gap-2">
