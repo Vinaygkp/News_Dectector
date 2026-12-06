@@ -141,6 +141,9 @@ def train():
         rec = float(recall_score(y_test, test_pred, zero_division=0))
         f1 = float(f1_score(y_test, test_pred, zero_division=0))
         cm = confusion_matrix(y_test, test_pred, labels=[0, 1]).tolist()
+        tn, fp, fn, tp = cm[0][0], cm[0][1], cm[1][0], cm[1][1]
+        fpr = float(fp / (fp + tn)) if (fp + tn) > 0 else 0.0
+        fnr = float(fn / (fn + tp)) if (fn + tp) > 0 else 0.0
 
         results[name] = {
             "accuracy": round(acc, 4),
@@ -148,10 +151,12 @@ def train():
             "recall": round(rec, 4),
             "f1": round(f1, 4),
             "val_f1": round(val_f1, 4),
+            "fpr": round(fpr, 4),
+            "fnr": round(fnr, 4),
             "confusion_matrix": cm,
         }
         trained_models[name] = model
-        print(f"   {name:<26} Test Acc={acc:.4f} F1={f1:.4f} ValF1={val_f1:.4f} CM={cm}")
+        print(f"   {name:<26} Test Acc={acc:.4f} F1={f1:.4f} FPR={fpr:.4f} FNR={fnr:.4f} CM={cm}")
 
         try:
             db.add(ModelMetrics(

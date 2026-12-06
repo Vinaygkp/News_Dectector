@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Session
-from sqlalchemy import func, cast, Date, String
+from sqlalchemy import func, cast, Date, String, select
 from datetime import datetime, timedelta
 from app.models.prediction import Prediction
 from app.models.model_metrics import ModelMetrics
@@ -94,7 +94,7 @@ def get_model_performance(db: Session) -> list:
     ).group_by(ModelMetrics.model_name).subquery()
 
     metrics = db.query(ModelMetrics).filter(
-        ModelMetrics.id.in_(subq)
+        ModelMetrics.id.in_(select(subq.c.max_id))
     ).all()
 
     return [

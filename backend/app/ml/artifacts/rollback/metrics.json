@@ -1,86 +1,86 @@
 {
     "Logistic Regression": {
-        "accuracy": 1.0,
+        "accuracy": 0.8947,
         "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "val_f1": 0.5714,
+        "recall": 0.3333,
+        "f1": 0.5,
+        "val_f1": 0.6667,
         "confusion_matrix": [
             [
-                8,
+                32,
                 0
             ],
             [
-                0,
-                4
-            ]
-        ]
-    },
-    "Multinomial Naive Bayes": {
-        "accuracy": 1.0,
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "val_f1": 0.3333,
-        "confusion_matrix": [
-            [
-                8,
-                0
-            ],
-            [
-                0,
-                4
-            ]
-        ]
-    },
-    "Decision Tree": {
-        "accuracy": 0.8333,
-        "precision": 1.0,
-        "recall": 0.5,
-        "f1": 0.6667,
-        "val_f1": 0.75,
-        "confusion_matrix": [
-            [
-                8,
-                0
-            ],
-            [
-                2,
+                4,
                 2
             ]
         ]
     },
-    "Gradient Boosting": {
-        "accuracy": 0.9167,
-        "precision": 1.0,
-        "recall": 0.75,
-        "f1": 0.8571,
-        "val_f1": 0.75,
+    "Multinomial Naive Bayes": {
+        "accuracy": 0.8421,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "val_f1": 0.0,
         "confusion_matrix": [
             [
-                8,
+                32,
                 0
             ],
             [
-                1,
+                6,
+                0
+            ]
+        ]
+    },
+    "Decision Tree": {
+        "accuracy": 0.9211,
+        "precision": 0.8,
+        "recall": 0.6667,
+        "f1": 0.7273,
+        "val_f1": 0.8333,
+        "confusion_matrix": [
+            [
+                31,
+                1
+            ],
+            [
+                2,
+                4
+            ]
+        ]
+    },
+    "Gradient Boosting": {
+        "accuracy": 0.9211,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667,
+        "val_f1": 0.7273,
+        "confusion_matrix": [
+            [
+                32,
+                0
+            ],
+            [
+                3,
                 3
             ]
         ]
     },
     "Random Forest": {
-        "accuracy": 0.8333,
-        "precision": 1.0,
-        "recall": 0.5,
-        "f1": 0.6667,
+        "accuracy": 0.8421,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
         "val_f1": 0.0,
         "confusion_matrix": [
             [
-                8,
+                32,
                 0
             ],
             [
-                2,
-                2
+                6,
+                0
             ]
         ]
     }

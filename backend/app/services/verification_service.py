@@ -21,11 +21,21 @@ STOPWORDS = {
     "months", "day", "days", "ago", "passed", "away", "died", "dead", "killed"
 }
 
-CONTRADICTION_PHRASES = [
-    "fact check", "fact-check", "debunk", "debunked", "hoax", "false claim",
-    "misleading", "not true", "no evidence", "refuted", "denied", "fabricated",
-    "fake news", "unverified", "disputed", "baseless", "rumor", "satire", "alive"
+# Strict fact-check / debunking cues (avoid generic words like 'alive', 'denied', 'rumor' on non-death news)
+FACT_CHECK_DEBUNK_PHRASES = [
+    "fact check:", "fact-check:", "fact check |", "debunked", "hoax",
+    "false claim", "pants on fire", "fabricated", "fake news", "satire"
 ]
+
+FACT_CHECK_DOMAINS_OR_SOURCES = {
+    "politifact", "snopes", "factcheck.org", "reuters fact check",
+    "ap fact check", "afp fact check", "boom live", "alt news", "vishvas news"
+}
+
+CLICKBAIT_SENSATIONAL_RE = re.compile(
+    r"(!{2,}|\b(?:SHOCKING|MIRACLE\s+CURE|BIG\s+PHARMA|DOCTORS\s+DONT\s+WANT|SECRET\s+CURE|EXPOSED)\b)",
+    re.IGNORECASE,
+)
 
 DEATH_CLAIM_RE = re.compile(
     r"\b(died|dead|passed\s+away|passed\s+on|was\s+killed|been\s+killed|assassinated|is\s+no\s+more|demise)\b",
@@ -426,7 +436,10 @@ async def verify_claim_against_news(
         overlap = _compute_overlap(claim_kws, combined_art)
         lower_art = combined_art.lower()
 
-        matched_cue = next((cue for cue in CONTRADICTION_PHRASES if cue in lower_art), None)
+        matched_cue = next((cue for cue in FACT_CHECK_DEBUNK_PHRASES if cue in lower_art), None)
+        src_lower = (art.get("source_name") or "").lower()
+        is_factcheck_source = any(fc in src_lower for fc in FACT_CHECK_DOMAINS_OR_SOURCES)
+        claim_already_debunk = any(cue in full_claim.lower() for cue in FACT_CHECK_DEBUNK_PHRASES)
 
         entry = {
             "title": art_title,
@@ -438,17 +451,20 @@ async def verify_claim_against_news(
         }
 
         if is_death_claim and subject_tokens:
-            mentions_subject = any(tok in lower_art for tok in subject_tokens)
+            # Require ALL key subject tokens (when 1-2 tokens) or at least 2 tokens to avoid partial-name false matches
+            required_hits = len(subject_tokens) if len(subject_tokens) <= 2 else 2
+            hits = sum(1 for tok in subject_tokens if tok in lower_art)
+            mentions_subject = hits >= required_hits
             has_obit = any(cue in lower_art for cue in OBITUARY_CUES)
             has_living_act = any(cue in lower_art for cue in LIVING_ACTIVITY_CUES)
 
             if mentions_subject:
-                if matched_cue:
+                if (matched_cue or is_factcheck_source) and not claim_already_debunk:
                     conflicting_sources.append({
                         **entry,
                         "stance": "Contradicting",
-                        "evidence_summary": f"Source flags hoax or fact-check dispute ('{matched_cue}') regarding this claim.",
-                        "reason": f"Source flags hoax/fact-check signal ('{matched_cue}')",
+                        "evidence_summary": f"Fact-check source flags this claim as false or unsubstantiated.",
+                        "reason": f"Fact-check dispute ('{matched_cue or art.get('source_name')}')",
                     })
                     continue
                 if has_living_act and not has_obit:
@@ -467,12 +483,12 @@ async def verify_claim_against_news(
                     })
                     continue
 
-        if matched_cue and overlap >= 0.20:
+        if (matched_cue or (is_factcheck_source and any(w in lower_art for w in ("false", "misleading", "fake", "no evidence", "incorrect")))) and not claim_already_debunk and overlap >= 0.30:
             conflicting_sources.append({
                 **entry,
                 "stance": "Contradicting",
-                "evidence_summary": f"Contains dispute/fact-check indicator ('{matched_cue}') with {int(overlap * 100)}% keyword overlap.",
-                "reason": f"Source contains dispute/fact-check signal ('{matched_cue}')",
+                "evidence_summary": f"Fact-check report disputes or refutes this claim ({int(overlap * 100)}% topic overlap).",
+                "reason": f"Fact-check source disputes claim ('{matched_cue or art.get('source_name')}')",
             })
         elif overlap >= (0.55 if ml_prediction == "FAKE" else 0.45):
             matching_sources.append({
@@ -536,42 +552,36 @@ async def verify_claim_against_news(
         / max(1, ind_support_count)
     ) if ind_support_count else 0.0
 
-    if conflicting_annotated:
+    has_clickbait_markers = bool(CLICKBAIT_SENSATIONAL_RE.search(full_claim))
+
+    # Evidence-based verdict decision rules (never allow ML alone to declare normal news fake)
+    if conflicting_annotated and ind_count >= 2 and not is_death_claim:
+        # Conflicting credible evidence on a non-death topic -> Disputed / UNVERIFIED
+        assessment = "Insufficient Evidence"
+        explanation = (
+            f"Reliable sources disagree on this topic ({ind_count} supporting, {ind_conflict_count} disputing). "
+            f"Because independent sources conflict, this claim cannot be verified as true or false."
+        )
+    elif conflicting_annotated:
         assessment = "Contradicted by Available Evidence"
         explanation = (
-            f"Contradicted by {ind_conflict_count} independent source(s) ({', '.join(list(conflict_names)[:4])})"
-            + (f" and {syn_conflict_count} syndicated copy/copies" if syn_conflict_count else "")
-            + f". Note: ML writing-style analysis alone rated the text as {ml_prediction} ({ml_confidence}% style confidence), "
-            f"which reflects linguistic patterns—not factual accuracy. External evidence directly refutes this claim."
+            f"Contradicted by {ind_conflict_count} independent source(s) ({', '.join(list(conflict_names)[:4])})."
         )
-    elif ind_count >= 2 and not (ml_prediction == "FAKE" and avg_support_rel < 0.65):
+    elif ind_count >= 2 and not (has_clickbait_markers and avg_support_rel < 0.65):
         assessment = "Likely Credible"
         explanation = (
-            f"Corroborated by {ind_count} independent reporting source(s)"
-            + (f" ({syn_support_count} syndicated copy/copies excluded from independent count)" if syn_support_count else "")
-            + f". ML writing-style classification: {ml_prediction} ({ml_confidence}% style confidence)."
+            f"Corroborated by {ind_count} independent reporting source(s)."
         )
-    elif ml_prediction == "FAKE":
+    elif has_clickbait_markers and ind_count == 0:
         assessment = "Potentially Misleading"
         explanation = (
-            f"No independent news corroboration was found, and ML writing-style analysis flagged patterns associated "
-            f"with misleading or sensationalized claims ({ml_confidence}% style confidence). "
-            f"Absence of matching reports alone does not prove a claim is false; treat with caution."
+            "This claim uses sensational or clickbait phrasing and has no corroboration from reliable news sources."
         )
     else:
         assessment = "Insufficient Evidence"
-        if ind_count == 1:
-            explanation = (
-                f"Only 1 independent source ({next(iter(independent_names), '1 source')}) was found, which is insufficient for multi-source "
-                f"corroboration. ML writing-style score is {ml_prediction} ({ml_confidence}% style confidence), which does not "
-                f"verify factual truth."
-            )
-        else:
-            explanation = (
-                f"No independent corroborating or refuting reports were found in available sources. "
-                f"Even though ML writing-style analysis scored the phrasing as {ml_prediction} ({ml_confidence}% style confidence), "
-                f"TruthLens does not classify a claim as factually REAL without supporting evidence."
-            )
+        explanation = (
+            "No sufficient independent corroborating or refuting reports were found in available sources."
+        )
 
     human_explanation = _build_human_explanation(
         assessment=assessment,
