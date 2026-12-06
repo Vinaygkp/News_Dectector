@@ -34,6 +34,7 @@ class PredictResponse(BaseModel):
     )
 
     prediction: str
+    final_verdict: Optional[str] = None
     confidence: Optional[float] = None
     model_name: str
     model_version: Optional[str] = "1.0"

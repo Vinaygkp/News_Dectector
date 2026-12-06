@@ -36,9 +36,11 @@ async def predict(request: PredictRequest, db: Optional[Session] = Depends(get_o
             ml_confidence=float(result.get("confidence") or 0.0),
         )
         result["evidence_verification"] = evidence
+        result["final_verdict"] = evidence.get("final_verdict", "UNVERIFIED")
     except Exception as ver_err:
         logger.warning(f"Evidence verification skipped: {ver_err}")
         result["evidence_verification"] = None
+        result["final_verdict"] = "UNVERIFIED"
 
     if db is not None:
         try:
