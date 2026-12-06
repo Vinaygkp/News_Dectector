@@ -13,7 +13,7 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('truthlens-theme');
+          var saved = localStorage.getItem('truthlens-theme-preference');
           var root = document.documentElement;
           if (saved === 'dark') {
             root.classList.add('dark');
@@ -23,6 +23,7 @@
             root.classList.add('light');
           }
         } catch (e) {
+          document.documentElement.classList.remove('dark');
           document.documentElement.classList.add('light');
         }
       })();

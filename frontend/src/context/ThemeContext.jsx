@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 
+const THEME_STORAGE_KEY = 'truthlens-theme-preference';
+
 const ThemeContext = createContext({
   theme: 'light',
   isDark: false,
@@ -8,9 +10,9 @@ const ThemeContext = createContext({
 });
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
+  const [theme, setThemeState] = useState(() => {
     try {
-      const saved = localStorage.getItem('truthlens-theme');
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
       if (saved === 'light' || saved === 'dark') return saved;
     } catch (e) {}
     return 'light';
@@ -26,16 +28,21 @@ export function ThemeProvider({ children }) {
     } else {
       root.classList.remove('dark');
       root.classList.add('light');
-      document.body.style.backgroundColor = '#f8fafc';
+      document.body.style.backgroundColor = '#ffffff';
       document.body.style.color = '#0f172a';
     }
-    try {
-      localStorage.setItem('truthlens-theme', theme);
-    } catch (e) {}
   }, [theme]);
 
+  const setTheme = (nextTheme) => {
+    const resolved = nextTheme === 'dark' ? 'dark' : 'light';
+    setThemeState(resolved);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, resolved);
+    } catch (e) {}
+  };
+
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setTheme(theme === 'dark' ? 'light' : 'dark');
   };
 
   return (
