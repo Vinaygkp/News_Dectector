@@ -66,6 +66,26 @@ export const useApi = () => {
     return execute(() => apiClient.get(API_ENDPOINTS.liveNews, { params }));
   }, [execute]);
 
+  const refreshLiveNews = useCallback(() => {
+    return execute(() => apiClient.post(API_ENDPOINTS.refreshLiveNews));
+  }, [execute]);
+
+  const fetchAdminOverview = useCallback((adminKey) => {
+    return execute(() => apiClient.get(API_ENDPOINTS.adminOverview, { headers: { 'x-admin-key': adminKey } }));
+  }, [execute]);
+
+  const triggerAdminRefresh = useCallback((adminKey) => {
+    return execute(() => apiClient.post(API_ENDPOINTS.adminRefreshNews, {}, { headers: { 'x-admin-key': adminKey } }));
+  }, [execute]);
+
+  const addAdminSample = useCallback((adminKey, payload) => {
+    return execute(() => apiClient.post(API_ENDPOINTS.adminAddSample, payload, { headers: { 'x-admin-key': adminKey } }));
+  }, [execute]);
+
+  const rollbackAdminModel = useCallback((adminKey) => {
+    return execute(() => apiClient.post(API_ENDPOINTS.adminRollback, {}, { headers: { 'x-admin-key': adminKey } }));
+  }, [execute]);
+
   return {
     loading,
     error,
@@ -75,6 +95,11 @@ export const useApi = () => {
     submitAnalysis,
     fetchModelMetrics,
     fetchDatasetStats,
-    fetchLiveNews
+    fetchLiveNews,
+    refreshLiveNews,
+    fetchAdminOverview,
+    triggerAdminRefresh,
+    addAdminSample,
+    rollbackAdminModel,
   };
 };

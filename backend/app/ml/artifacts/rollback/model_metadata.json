@@ -1,0 +1,21 @@
+{
+    "model_name": "Logistic Regression",
+    "version": "1.1",
+    "training_date": "2026-12-06T15:53:11.921181",
+    "raw_dataset_size": 1200,
+    "dataset_size": 80,
+    "training_samples": 56,
+    "validation_samples": 12,
+    "test_samples": 12,
+    "features": 2521,
+    "random_state": 42,
+    "vectorizer": "TfidfVectorizer",
+    "vectorizer_config": {
+        "max_features": 5000,
+        "ngram_range": [
+            1,
+            2
+        ]
+    },
+    "rollback_available": true
+}

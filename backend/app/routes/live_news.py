@@ -32,3 +32,11 @@ async def get_live_news(
         page=page
     )
     return result
+
+
+@router.post("/refresh")
+async def refresh_live_news_endpoint(db: Session = Depends(get_optional_db)):
+    """
+    Manually trigger (or cron-trigger) an immediate news refresh from RSS + GNews sources.
+    """
+    return await news_service.refresh_live_news(db=db)

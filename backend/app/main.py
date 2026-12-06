@@ -8,7 +8,7 @@ import logging
 from app.core.config import settings
 from app.core.logging import get_logger
 from app.database.connection import Base, engine
-from app.routes import health, prediction, history, dashboard, model, dataset, live_news
+from app.routes import health, prediction, history, dashboard, model, dataset, live_news, admin
 
 logger = get_logger("truthlens.startup")
 
@@ -36,7 +36,12 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         logger.warning(f"ML Model preload warning: {e}")
 
+    # Start background scheduled news ingestion
+    from app.services.scheduler_service import start_scheduler, stop_scheduler
+    start_scheduler()
+
     yield
+    await stop_scheduler()
     logger.info("Shutting down TruthLens API.")
 
 
@@ -99,6 +104,7 @@ app.include_router(dashboard.router, prefix="/api/dashboard", tags=["Dashboard"]
 app.include_router(model.router, prefix="/api/model", tags=["Model"])
 app.include_router(dataset.router, prefix="/api/dataset", tags=["Dataset"])
 app.include_router(live_news.router, prefix="/api/live-news", tags=["Live News"])
+app.include_router(admin.router, prefix="/api/admin", tags=["Admin"])
 
 
 @app.get("/", tags=["Root"])

@@ -11,20 +11,19 @@ import { formatDynamicTime } from '../utils/dateUtils';
 
 const CATEGORIES = [
   { id: 'all', label: 'All', color: 'from-cyan-500 to-blue-600' },
-  { id: 'general', label: 'General', color: 'from-blue-500 to-indigo-600' },
-  { id: 'world', label: 'World', color: 'from-purple-500 to-pink-600' },
-  { id: 'nation', label: 'Nation', color: 'from-pink-500 to-rose-600' },
-  { id: 'business', label: 'Business', color: 'from-amber-500 to-orange-600' },
+  { id: 'world', label: 'International', color: 'from-purple-500 to-pink-600' },
+  { id: 'politics', label: 'Politics', color: 'from-red-500 to-rose-600' },
   { id: 'technology', label: 'Technology', color: 'from-cyan-400 to-teal-600' },
-  { id: 'entertainment', label: 'Entertainment', color: 'from-fuchsia-500 to-purple-600' },
+  { id: 'business', label: 'Business', color: 'from-amber-500 to-orange-600' },
   { id: 'sports', label: 'Sports', color: 'from-lime-500 to-emerald-600' },
   { id: 'science', label: 'Science', color: 'from-emerald-400 to-teal-500' },
   { id: 'health', label: 'Health', color: 'from-rose-500 to-pink-500' },
+  { id: 'education', label: 'Education', color: 'from-indigo-500 to-blue-600' },
 ];
 
 export default function LiveNewsPage() {
   const navigate = useNavigate();
-  const { fetchLiveNews } = useApi();
+  const { fetchLiveNews, refreshLiveNews } = useApi();
 
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -74,7 +73,12 @@ export default function LiveNewsPage() {
       if (res.data.message && res.data.articles.length === 0) {
         setErrorMsg(res.data.message);
       }
-      setLastUpdated(new Date());
+      if (res.data.last_updated) {
+        const parsed = new Date(res.data.last_updated.endsWith('Z') ? res.data.last_updated : `${res.data.last_updated}Z`);
+        setLastUpdated(isNaN(parsed.getTime()) ? new Date() : parsed);
+      } else {
+        setLastUpdated(new Date());
+      }
     } else if (res.error) {
       setErrorMsg(res.error || 'Live news is temporarily unavailable. Please try again.');
     } else {
@@ -170,7 +174,11 @@ export default function LiveNewsPage() {
             </div>
 
             <button
-              onClick={() => loadLiveNews(true)}
+              onClick={async () => {
+                setRefreshing(true);
+                await refreshLiveNews();
+                await loadLiveNews(true);
+              }}
               disabled={refreshing || loading}
               className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-cyan-500/15 dark:bg-cyan-500/20 hover:bg-cyan-500/25 dark:hover:bg-cyan-500/30 text-cyan-700 dark:text-cyan-300 border border-cyan-500/40 dark:border-cyan-400/40 text-xs font-bold transition-all cursor-pointer disabled:opacity-50 hover:scale-105 active:scale-95 ml-auto sm:ml-0"
             >

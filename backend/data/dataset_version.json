@@ -1,0 +1,42 @@
+{
+    "version": "2.0",
+    "updated_at": "2026-12-06T15:57:50.443809+00:00",
+    "original_counts": {
+        "True.csv": 600,
+        "Fake.csv": 600
+    },
+    "final_counts": {
+        "True.csv": 212,
+        "Fake.csv": 39
+    },
+    "new_records_added": {
+        "REAL": 162,
+        "FAKE": 9,
+        "total": 171
+    },
+    "duplicates_removed": 1128,
+    "rejected_records": 0,
+    "uncertain_separated": 41,
+    "sources_used": [
+        "Ars Technica",
+        "BBC Business",
+        "BBC Education",
+        "BBC Entertainment",
+        "BBC Health",
+        "BBC Politics",
+        "BBC Science",
+        "BBC Sport",
+        "BBC Technology",
+        "BBC World",
+        "CNBC Economy",
+        "ESPN",
+        "FactCheck.org",
+        "NPR Education",
+        "NPR Health",
+        "NPR Politics",
+        "NPR World",
+        "PolitiFact",
+        "ScienceDaily",
+        "Snopes"
+    ]
+}

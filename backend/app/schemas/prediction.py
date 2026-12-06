@@ -45,6 +45,7 @@ class PredictResponse(BaseModel):
     multi_model_analysis: Optional[list] = None
     top_keywords: Optional[list] = None
     credibility_indicators: Optional[Dict[str, float]] = None
+    evidence_verification: Optional[Dict[str, Any]] = None
     disclaimer: str
     word_count: int
     char_count: int

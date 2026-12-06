@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     NEWS_API_KEY: str = ""
     FRONTEND_URL: str = ""
     ENVIRONMENT: str = "development"
+    NEWS_REFRESH_INTERVAL_MINUTES: int = 30
+    ENABLE_BACKGROUND_SCHEDULER: bool = True
     
     model_config = SettingsConfigDict(
         env_file=(".env", "backend/.env", "../backend/.env"),

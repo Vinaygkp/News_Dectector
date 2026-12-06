@@ -1,9 +1,12 @@
 {
     "model_name": "Logistic Regression",
-    "training_date": "2026-10-19T06:31:24.568301",
-    "dataset_size": 1200,
-    "training_samples": 960,
-    "test_samples": 240,
+    "version": "1.2",
+    "training_date": "2026-12-06T15:58:06.960925",
+    "raw_dataset_size": 251,
+    "dataset_size": 251,
+    "training_samples": 175,
+    "validation_samples": 38,
+    "test_samples": 38,
     "features": 5000,
     "random_state": 42,
     "vectorizer": "TfidfVectorizer",
@@ -13,5 +16,6 @@
             1,
             2
         ]
-    }
+    },
+    "rollback_available": true
 }

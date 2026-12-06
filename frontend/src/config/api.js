@@ -21,6 +21,11 @@ export const API_ENDPOINTS = {
   modelInfo: `${BASE_URL}/model/info`,
   datasetStats: `${BASE_URL}/dataset/stats`,
   liveNews: `${BASE_URL}/live-news`,
+  refreshLiveNews: `${BASE_URL}/live-news/refresh`,
+  adminOverview: `${BASE_URL}/admin/overview`,
+  adminRefreshNews: `${BASE_URL}/admin/news/refresh`,
+  adminAddSample: `${BASE_URL}/admin/dataset/sample`,
+  adminRollback: `${BASE_URL}/admin/model/rollback`,
 };
 
 export default BASE_URL;

@@ -10,7 +10,7 @@ import {
 import { 
   ShieldCheck, AlertTriangle, Activity, Database,
   Sparkles, FileText, CheckCircle2, Clock, RotateCcw, ArrowRight,
-  Shield, Check, Search
+  Shield, Check, Search, ExternalLink, Globe
 } from 'lucide-react';
 import { useApi } from '../hooks/useApi';
 import { useTheme } from '../context/ThemeContext';
@@ -354,7 +354,7 @@ export default function AnalysisResultPage() {
               </div>
               <ConfidenceMeter confidence={confidenceVal} prediction={predictionData.prediction} />
               <div className="text-xs text-gray-500 dark:text-gray-400 text-center mt-3 font-medium max-w-[200px]">
-                How confident the system is based on language style and vocabulary.
+                ML classification confidence based on language style (not factual probability).
               </div>
             </div>
 
@@ -388,6 +388,123 @@ export default function AnalysisResultPage() {
             ) : null}
           </div>
         </div>
+
+        {/* ================= 2B. REAL-TIME EVIDENCE & SOURCE VERIFICATION ================= */}
+        {predictionData.evidence_verification && (() => {
+          const ev = predictionData.evidence_verification;
+          const assessmentStyle =
+            ev.assessment === 'Likely Credible'
+              ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
+              : ev.assessment === 'Contradicted by Available Evidence'
+              ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/40'
+              : ev.assessment === 'Potentially Misleading'
+              ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40'
+              : 'bg-slate-500/15 text-slate-700 dark:text-slate-300 border-slate-500/40';
+
+          return (
+            <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#030611]/90 border border-gray-200 dark:border-white/10 shadow-sm space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-2 text-xs font-black text-purple-700 dark:text-purple-300 uppercase tracking-wider">
+                  <Globe className="w-4 h-4" />
+                  <span>Real-Time News Source Verification</span>
+                </div>
+                <span className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border text-xs font-black uppercase tracking-wide w-fit ${assessmentStyle}`}>
+                  {ev.assessment}
+                </span>
+              </div>
+
+              <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed bg-gray-50 dark:bg-black/50 p-3.5 rounded-xl border border-gray-200 dark:border-white/10">
+                {ev.explanation}
+              </p>
+
+              <div className="flex flex-wrap gap-4 text-[11px] text-gray-500 dark:text-gray-400 font-semibold">
+                <span>Sources Checked: <strong className="text-slate-900 dark:text-white">{ev.sources_checked_count}</strong></span>
+                <span>Independent Corroborating Sources: <strong className="text-slate-900 dark:text-white">{ev.independent_sources_count}</strong></span>
+                {ev.query_used && <span>Query: <strong className="font-mono text-cyan-700 dark:text-cyan-300">{ev.query_used}</strong></span>}
+              </div>
+
+              {ev.conflicting_sources?.length > 0 && (
+                <div className="space-y-2.5">
+                  <div className="text-xs font-black text-rose-600 dark:text-rose-400 uppercase tracking-wider">
+                    Conflicting / Fact-Check Sources ({ev.conflicting_sources.length})
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {ev.conflicting_sources.map((src, i) => (
+                      <a
+                        key={i}
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/25 border border-rose-200 dark:border-rose-500/30 hover:border-rose-400 transition-all flex flex-col justify-between gap-2"
+                      >
+                        <div className="text-xs font-bold text-slate-900 dark:text-white line-clamp-2">{src.title}</div>
+                        {src.reason && <div className="text-[11px] text-rose-700 dark:text-rose-300">{src.reason}</div>}
+                        <div className="flex items-center justify-between text-[11px] text-gray-500 dark:text-gray-400">
+                          <span className="font-semibold">{src.source_name}</span>
+                          <span className="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400 font-bold">
+                            Source <ExternalLink className="w-3 h-3" />
+                          </span>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {ev.matching_sources?.length > 0 && (
+                <div className="space-y-2.5">
+                  <div className="text-xs font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
+                    Matching Recent Sources ({ev.matching_sources.length})
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {ev.matching_sources.map((src, i) => (
+                      <a
+                        key={i}
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-3.5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-500/30 hover:border-emerald-400 transition-all flex flex-col justify-between gap-2"
+                      >
+                        <div className="text-xs font-bold text-slate-900 dark:text-white line-clamp-2">{src.title}</div>
+                        <div className="flex items-center justify-between text-[11px] text-gray-500 dark:text-gray-400">
+                          <span>{src.source_name} {src.published_at ? `• ${new Date(src.published_at).toLocaleDateString()}` : ''}</span>
+                          <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold">
+                            Read <ExternalLink className="w-3 h-3" />
+                          </span>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {ev.related_news?.length > 0 && (
+                <div className="space-y-2.5">
+                  <div className="text-xs font-black text-cyan-700 dark:text-cyan-400 uppercase tracking-wider">
+                    Related Recent Coverage
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                    {ev.related_news.slice(0, 4).map((src, i) => (
+                      <a
+                        key={i}
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-3 rounded-xl bg-gray-50 dark:bg-black/60 border border-gray-200 dark:border-white/10 hover:border-cyan-500/40 transition-all flex items-center justify-between gap-3"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-xs font-semibold text-slate-900 dark:text-white truncate">{src.title}</div>
+                          <div className="text-[10px] text-gray-500 dark:text-gray-400">{src.source_name}</div>
+                        </div>
+                        <ExternalLink className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400 flex-shrink-0" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })()}
 
         {/* ================= 3. TEXT DETAILS ================= */}
         <div className="space-y-4">

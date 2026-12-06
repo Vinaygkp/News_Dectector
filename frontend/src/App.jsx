@@ -12,6 +12,7 @@ import HistoryPage from './pages/HistoryPage';
 import HowItWorksPage from './pages/HowItWorksPage';
 import AboutPage from './pages/AboutPage';
 import LiveNewsPage from './pages/LiveNewsPage';
+import AdminPage from './pages/AdminPage';
 
 class ErrorBoundary extends Component {
   constructor(props) {
@@ -81,6 +82,7 @@ export default function App() {
             <Route path="/history" element={<HistoryPage />} />
             <Route path="/how-it-works" element={<HowItWorksPage />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/admin" element={<AdminPage />} />
             <Route path="/loading" element={<HomePage />} />
             <Route path="*" element={<HomePage />} />
           </Routes>
