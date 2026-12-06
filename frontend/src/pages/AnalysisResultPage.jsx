@@ -3,12 +3,19 @@ import { useLocation, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ShieldCheck, AlertTriangle, FileText, RotateCcw, Search,
-  ExternalLink, Globe, CheckCircle2, Info, Sparkles
+  ExternalLink, Globe, CheckCircle2, Info, Sparkles, BarChart3
 } from 'lucide-react';
+import {
+  PieChart, Pie, Cell, BarChart, Bar,
+  XAxis, YAxis, CartesianGrid, Tooltip, Legend,
+  ResponsiveContainer
+} from 'recharts';
+import { useTheme } from '../context/ThemeContext';
 
 export default function AnalysisResultPage() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { isDark } = useTheme();
 
   const [predictionData, setPredictionData] = useState(() => {
     if (location.state?.latestPrediction) return location.state.latestPrediction;
@@ -125,6 +132,31 @@ export default function AnalysisResultPage() {
   const matchingSources = evidence?.matching_sources || [];
   const relatedNews = evidence?.related_news || [];
   const cov = evidence?.evidence_coverage || null;
+
+  const sourceBreakdownData = [
+    { name: 'Supporting Sources', value: matchingSources.length, color: '#10b981' },
+    { name: 'Contradicting Sources', value: conflictingSources.length, color: '#f43f5e' },
+    { name: 'Related Coverage', value: relatedNews.length, color: '#06b6d4' },
+  ].filter((d) => d.value > 0);
+
+  const independenceChartData = cov
+    ? [
+        { category: 'Independent Supporting', count: cov.independent_supporting_count || 0 },
+        { category: 'Independent Contradicting', count: cov.independent_conflicting_count || 0 },
+        { category: 'Syndicated Copies', count: cov.syndicated_copies_count || 0 },
+      ]
+    : [];
+
+  const chartTooltipStyle = {
+    contentStyle: {
+      backgroundColor: isDark ? '#090d16' : '#ffffff',
+      borderColor: isDark ? 'rgba(255,255,255,0.15)' : '#e2e8f0',
+      color: isDark ? '#ffffff' : '#0f172a',
+      borderRadius: '12px',
+      fontSize: '12px',
+    },
+    itemStyle: { color: isDark ? '#ffffff' : '#0f172a' },
+  };
 
   return (
     <div className="bg-slate-50 dark:bg-[#000000] text-slate-900 dark:text-white pt-24 sm:pt-28 md:pt-36 pb-16 sm:pb-24 min-h-screen relative overflow-hidden transition-colors duration-300">
@@ -419,6 +451,68 @@ export default function AnalysisResultPage() {
             </div>
           )}
         </div>
+
+        {/* ================= 4B. EVIDENCE VISUAL GRAPHS ================= */}
+        {(sourceBreakdownData.length > 0 || independenceChartData.length > 0) && (
+          <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#030611]/90 border border-gray-200 dark:border-white/10 shadow-sm space-y-5">
+            <div className="flex items-center gap-2 text-xs font-black text-cyan-700 dark:text-cyan-300 uppercase tracking-wider">
+              <BarChart3 className="w-4 h-4" />
+              <span>Evidence &amp; Source Overview</span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="p-4 rounded-2xl bg-gray-50 dark:bg-black/60 border border-gray-200 dark:border-white/10 space-y-2">
+                <div className="text-xs font-bold text-slate-800 dark:text-gray-200">
+                  Source Findings Breakdown
+                </div>
+                <div style={{ width: '100%', height: 230 }}>
+                  {sourceBreakdownData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height={230}>
+                      <PieChart>
+                        <Pie
+                          data={sourceBreakdownData}
+                          cx="50%"
+                          cy="50%"
+                          innerRadius={50}
+                          outerRadius={78}
+                          paddingAngle={4}
+                          dataKey="value"
+                        >
+                          {sourceBreakdownData.map((entry, idx) => (
+                            <Cell key={`ev-cell-${idx}`} fill={entry.color} />
+                          ))}
+                        </Pie>
+                        <Tooltip {...chartTooltipStyle} />
+                        <Legend />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-xs text-gray-500">
+                      No matching or contradicting sources found
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-gray-50 dark:bg-black/60 border border-gray-200 dark:border-white/10 space-y-2">
+                <div className="text-xs font-bold text-slate-800 dark:text-gray-200">
+                  Independent vs. Syndicated Reports
+                </div>
+                <div style={{ width: '100%', height: 230 }}>
+                  <ResponsiveContainer width="100%" height={230}>
+                    <BarChart data={independenceChartData}>
+                      <CartesianGrid strokeDasharray="3 3" stroke={isDark ? '#222' : '#e2e8f0'} />
+                      <XAxis dataKey="category" stroke={isDark ? '#9ca3af' : '#64748b'} fontSize={10} interval={0} />
+                      <YAxis stroke={isDark ? '#9ca3af' : '#64748b'} fontSize={10} allowDecimals={false} />
+                      <Tooltip {...chartTooltipStyle} />
+                      <Bar dataKey="count" name="Articles" fill="#8b5cf6" radius={[6, 6, 0, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* ================= 5. FINAL ADVICE ================= */}
         <div className={`p-5 sm:p-7 rounded-2xl sm:rounded-3xl border shadow-sm space-y-2 ${
